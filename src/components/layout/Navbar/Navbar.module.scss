@@ -1,0 +1,134 @@
+@use '../../../styles/variables' as *;
+
+.navbar {
+  height: $navbar-height;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navLeft {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.toggleBtn {
+  color: $color-text-dim;
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-radius: 10px;
+  transition: all $transition-base;
+
+  &:hover { 
+    color: $color-primary; 
+    background: $color-primary-soft;
+  }
+}
+
+.breadcrumb {
+  font-size: 14px;
+  color: $color-text-dim;
+  font-family: $font-body;
+  
+  span { 
+    color: $color-text; 
+    font-weight: 600; 
+    margin-left: 4px;
+  }
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.iconBtn {
+  color: $color-text-dim;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border-radius: 12px;
+  transition: all $transition-base;
+
+  &:hover { 
+    color: $color-primary; 
+    background: $color-primary-soft;
+  }
+}
+
+.dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background: $color-danger;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba($color-danger, 0.3);
+}
+
+.profileChip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  padding: 6px 14px 6px 6px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid $color-border;
+  cursor: pointer;
+  transition: all $transition-base;
+  box-shadow: $shadow-sm;
+
+  &:hover { 
+    border-color: $color-primary-light;
+    box-shadow: $shadow-md;
+    transform: translateY(-1px);
+  }
+}
+
+.avatarXs {
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 4px 8px rgba($color-primary, 0.2);
+}
+
+.profileName {
+  color: $color-text;
+  font-family: $font-display;
+}
+
+.arrow {
+  font-size: 10px;
+  color: $color-text-muted;
+  transition: transform $transition-base;
+}
+
+.profileChip:hover .arrow {
+  transform: translateY(1px);
+  color: $color-primary;
+}

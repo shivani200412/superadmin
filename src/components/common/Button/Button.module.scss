@@ -1,0 +1,91 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.btn {
+  @include flex-center;
+  gap: $spacing-sm;
+  font-family: $font-family-base;
+  font-weight: $font-weight-medium;
+  border-radius: $border-radius-md;
+  transition: all $transition-base;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  @include focus-ring;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.08);
+    opacity: 0;
+    transition: opacity $transition-fast;
+  }
+  &:hover::before { opacity: 1; }
+  &:active { transform: scale(0.97); }
+  &:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+
+  // ── Variants ──
+  &--primary {
+    background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+    color: $color-white;
+    box-shadow: 0 4px 12px rgba(108, 99, 255, 0.35);
+    &:hover { box-shadow: 0 6px 18px rgba(108, 99, 255, 0.5); }
+  }
+
+  &--secondary {
+    background: $color-bg-hover;
+    border-color: $color-border-light;
+    color: $color-text-primary;
+    &:hover { border-color: $color-primary; color: $color-primary-light; }
+  }
+
+  &--danger {
+    background: $color-danger-soft;
+    border-color: rgba($color-danger, 0.3);
+    color: $color-danger;
+    &:hover { background: $color-danger; color: $color-white; }
+  }
+
+  &--success {
+    background: $color-success-soft;
+    border-color: rgba($color-success, 0.3);
+    color: $color-success;
+    &:hover { background: $color-success; color: $color-white; }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $color-text-secondary;
+    &:hover { background: $color-bg-hover; color: $color-text-primary; }
+  }
+
+  // ── Sizes ──
+  &--sm { padding: $spacing-xs $spacing-md; font-size: $font-size-sm; height: 32px; }
+  &--md { padding: $spacing-sm $spacing-lg;  font-size: $font-size-base; height: 40px; }
+  &--lg { padding: $spacing-md $spacing-xl; font-size: $font-size-md; height: 48px; }
+
+  &--full { width: 100%; }
+  &--loading { pointer-events: none; }
+}
+
+.icon {
+  @include flex-center;
+  flex-shrink: 0;
+  svg { width: 16px; height: 16px; }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-top-color: $color-white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

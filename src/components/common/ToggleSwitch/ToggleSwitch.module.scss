@@ -1,0 +1,55 @@
+@use '../../../styles/variables' as *;
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  cursor: pointer;
+
+  &--disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.track {
+  position: relative;
+  border-radius: $border-radius-full;
+  background: $color-border-light;
+  transition: background 0.25s ease;
+  cursor: pointer;
+  outline: none;
+
+  &--md { width: 44px; height: 24px; }
+  &--sm { width: 34px; height: 18px; }
+
+  &--on { background: $color-primary; }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px $color-primary-glow;
+  }
+}
+
+.thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+  transition: transform 0.25s ease;
+
+  &--md { width: 20px; height: 20px; }
+  &--sm { width: 14px; height: 14px; }
+
+  &--on {
+    &.thumb--md { transform: translateX(20px); }
+    &.thumb--sm { transform: translateX(16px); }
+  }
+}
+
+.label {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  user-select: none;
+}

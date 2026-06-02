@@ -1,0 +1,110 @@
+@use '../../styles/variables' as *;
+
+.container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-bg;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, $color-primary-glow 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.loginCard {
+  width: 420px;
+  background: $color-surface;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border;
+  z-index: 1;
+  box-shadow: $shadow-premium;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.logoIcon {
+  width: 48px;
+  height: 48px;
+  background: $color-primary;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: white;
+  margin: 0 auto 16px;
+  font-size: 20px;
+  box-shadow: 0 8px 16px $color-primary-glow;
+}
+
+.logoText {
+  font-family: $font-display;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: $color-text-dim;
+  font-weight: 500;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.remember {
+  color: $color-text-dim;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  
+  input { accent-color: $color-primary; }
+}
+
+.forgot {
+  color: $color-primary;
+  font-weight: 600;
+  &:hover { text-decoration: underline; }
+}
+
+.submitBtn {
+  margin-top: 8px;
+  height: 44px !important;
+  font-size: 15px !important;
+}
+
+.footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: $color-text-dim;
+  border-top: 1px solid $color-border;
+  padding-top: 16px;
+}

@@ -1,0 +1,133 @@
+// ─── Critical Compatibility Aliases ──────────────────────────────────────────
+$transition-fast: 0.15s ease;
+$transition-slow: 0.4s ease;
+$transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+$transition-bounce: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+// ─── Design Tokens: Premium Blossom ──────────────────────────────────────────
+// Backgrounds
+$color-bg:        #F8F9FA;
+$color-bg-gradient: linear-gradient(135deg, #F8F9FA 0%, #F0F2F5 100%);
+$color-surface:   #FFFFFF;
+$color-surface-soft: rgba(255, 255, 255, 0.7);
+
+// Brand Colors
+$color-primary:        #FF2D78;
+$color-primary-dark:   #D90060;
+$color-primary-light:  #FF75A8;
+$color-primary-soft:   rgba(255, 45, 120, 0.08);
+$color-primary-glow:   rgba(255, 45, 120, 0.15);
+
+$color-accent:         #7C4DFF;
+$color-accent-dark:    #5E35B1;
+$color-accent-light:   #B388FF;
+$color-accent-soft:    rgba(124, 77, 255, 0.08);
+
+// Sidebar Colors (Dark Theme for Sidebar)
+$sidebar-bg:      #111111;
+$sidebar-text:    #A0A0A0;
+$sidebar-hover:   rgba(255, 255, 255, 0.05);
+$sidebar-active:  $color-primary;
+
+// Status Colors
+$color-success:        #00D4B0;
+$color-success-dark:   #00A88C;
+$color-success-light:  #5EEAD4;
+
+$color-warning:        #FFB020;
+$color-warning-dark:   #E69500;
+$color-warning-light:  #FFD666;
+
+$color-danger:         #FF4D4D;
+$color-danger-dark:    #D32F2F;
+$color-danger-light:   #FF8A80;
+
+$color-info:           #3B82F6;
+$color-info-dark:      #1D4ED8;
+$color-info-light:     #93C5FD;
+
+// Text Colors
+$color-text:           #1F1D2C;
+$color-text-dim:       #6B6A75;
+$color-text-muted:     #A09EAB;
+
+// Borders & Glass
+$color-border:         rgba(0, 0, 0, 0.04);
+$color-border-hover:   rgba(255, 45, 120, 0.2);
+$glass-bg:             rgba(255, 255, 255, 0.45);
+$glass-border:         rgba(255, 255, 255, 0.6);
+$glass-blur:           blur(20px);
+
+// ─── Spacing ──────────────────────────────────────────────────────────────────
+$spacing-xs:  4px;
+$spacing-sm:  8px;
+$spacing-md:  16px;
+$spacing-lg:  24px;
+$spacing-xl:  32px;
+$spacing-2xl: 48px;
+$spacing-3xl: 64px;
+
+// ─── Typography ───────────────────────────────────────────────────────────────
+$font-display: 'Outfit', sans-serif;
+$font-body:    'Inter', sans-serif;
+
+// ─── Layout ───────────────────────────────────────────────────────────────────
+$sidebar-width:     260px;
+$sidebar-collapsed: 80px;
+$navbar-height:     72px;
+
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 24px;
+$radius-xl: 32px;
+
+$z-navbar:  1000;
+$z-sidebar: 1010;
+$z-modal:   1050;
+$z-tooltip: 1100;
+
+// ─── Shadows ──────────────────────────────────────────────────────────────────
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+$shadow-md: 0 10px 25px rgba(0, 0, 0, 0.05);
+$shadow-lg: 0 20px 40px rgba(255, 45, 120, 0.08);
+$shadow-premium: 0 10px 40px -10px rgba(0, 0, 0, 0.05), 0 2px 20px -5px rgba(0, 0, 0, 0.02);
+$shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+
+// ─── Compatibility Aliases (Required for existing components) ─────────────────
+$color-bg-dark:       $color-bg;
+$color-bg-card:       $color-surface;
+$color-bg-hover:      rgba($color-primary, 0.05);
+$color-border-light:  $color-border;
+$color-text-primary:  $color-text;
+$color-text-secondary:$color-text-dim;
+$color-surface2:      #FFF0F5;
+$color-surface3:      #FFE5EF;
+$color-white:         #FFFFFF;
+$color-black:         #000000;
+
+// Soft color variants (used by Button, etc.)
+$color-danger-soft:   rgba($color-danger, 0.08);
+$color-success-soft:  rgba($color-success, 0.08);
+$color-warning-soft:  rgba($color-warning, 0.08);
+$color-info-soft:     rgba($color-info, 0.08);
+$color-accent-glow:   rgba($color-accent, 0.15);
+
+$border-radius-sm:    $radius-sm;
+$border-radius-md:    $radius-md;
+$border-radius-lg:    $radius-lg;
+$border-radius-xl:    $radius-xl;
+$border-radius-full:  9999px;
+
+$font-family-base:    $font-body;
+$font-size-xs:        12px;
+$font-size-sm:        13px;
+$font-size-base:      14px;
+$font-size-md:        16px;
+$font-size-lg:        20px;
+
+$font-weight-medium:   500;
+$font-weight-semibold: 600;
+$font-weight-bold:     700;
+
+$shadow-card:         $shadow-premium;
+$shadow-glow:         0 0 20px $color-primary-glow;

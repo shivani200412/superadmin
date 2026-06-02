@@ -1,0 +1,591 @@
+@use '../../styles/variables' as *;
+
+// ── Container ─────────────────────────────────────────────────────────────────
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+// ── Page Header ───────────────────────────────────────────────────────────────
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.pageTitle {
+  font-size: clamp(24px, 6vw, 30px);
+  font-weight: 800;
+  color: $color-text;
+  letter-spacing: -0.5px;
+  line-height: 1.4; // Increased from 1.2
+  flex-shrink: 0;
+}
+
+.pageSubtitle {
+  font-size: 13px;
+  color: $color-text-dim;
+  margin-top: 6px;
+}
+
+.exportBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+  box-shadow: 0 4px 20px rgba($color-primary, 0.4);
+  cursor: pointer;
+  border: none;
+  font-family: $font-body;
+  transition: transform 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 28px rgba($color-primary, 0.55);
+  }
+
+  &:active { transform: none; }
+}
+
+// ── Stats Grid ────────────────────────────────────────────────────────────────
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.statCard {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: $shadow-sm;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.statTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.statLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba(148, 163, 184, 0.55);
+}
+
+.statIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statValue {
+  font-size: 26px;
+  font-weight: 800;
+  color: $color-text;
+  font-family: $font-display;
+  line-height: 1;
+}
+
+.statIndigo {
+  .statIcon { background: rgba($color-primary, 0.15); color: $color-primary-light; }
+  &:hover { border-color: rgba($color-primary, 0.3); box-shadow: 0 4px 24px rgba($color-primary, 0.15); }
+}
+.statAmber {
+  .statIcon { background: rgba($color-warning, 0.15); color: $color-warning; }
+  &:hover { border-color: rgba($color-warning, 0.3); box-shadow: 0 4px 24px rgba($color-warning, 0.15); }
+}
+.statGreen {
+  .statIcon { background: rgba($color-success, 0.15); color: $color-success; }
+  &:hover { border-color: rgba($color-success, 0.3); box-shadow: 0 4px 24px rgba($color-success, 0.15); }
+}
+.statRed {
+  .statIcon { background: rgba($color-danger, 0.15); color: $color-danger; }
+  &:hover { border-color: rgba($color-danger, 0.3); box-shadow: 0 4px 24px rgba($color-danger, 0.15); }
+}
+
+// ── Filter Row ────────────────────────────────────────────────────────────────
+.filterRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.inputWrap {
+  position: relative;
+}
+
+.searchWrap {
+  flex: 1;
+  flex-grow: 1;
+  min-width: 280px;
+  flex-shrink: 0;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $color-text-dim;
+  pointer-events: none;
+}
+
+.filterInput {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  color: $color-text;
+  border-radius: 12px;
+  font-size: 13px;
+  padding: 10px 14px 10px 38px;
+  outline: none;
+  font-family: $font-body;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+
+  &:focus {
+    border-color: rgba($color-primary, 0.5);
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+  }
+
+  &::placeholder { color: rgba($color-text-dim, 0.5); }
+}
+
+.filterSelect {
+  min-width: 160px;
+  cursor: pointer;
+  appearance: none;
+  width: auto;
+}
+
+.dateInput {
+  min-width: 155px;
+  color-scheme: dark;
+  width: auto;
+}
+
+.clearBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: $color-text-dim;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  cursor: pointer;
+  font-family: $font-body;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+
+  &:hover { color: $color-text; background: rgba(255, 255, 255, 0.1); }
+}
+
+.eventCount {
+  margin-left: auto;
+  font-size: 12px;
+  color: rgba($color-text-dim, 0.6);
+
+  strong { color: $color-text-dim; font-weight: 600; }
+}
+
+// ── Table Card ────────────────────────────────────────────────────────────────
+.tableCard {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tableHeadRow {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.th {
+  text-align: left;
+  padding: 14px 24px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: rgba($color-text-dim, 0.45);
+  position: sticky;
+  top: 0;
+  background: $color-bg;
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.tableRow {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover { background: rgba($color-primary, 0.08) !important; }
+  &:last-child { border-bottom: none; }
+}
+
+.rowOdd { background: rgba(255, 255, 255, 0.018); }
+
+.td { padding: 16px 24px; vertical-align: middle; }
+
+.emptyState {
+  text-align: center;
+  padding: 64px 24px;
+  color: rgba($color-text-dim, 0.5);
+  font-size: 13px;
+}
+
+// ── User Cell ─────────────────────────────────────────────────────────────────
+.userCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatarWrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+}
+
+// 8 avatar gradient variations
+.avatarGrad0 { background: linear-gradient(135deg, #F43F5E, #7C3AED); }
+.avatarGrad1 { background: linear-gradient(135deg, #6366F1, #4F46E5); }
+.avatarGrad2 { background: linear-gradient(135deg, #3B82F6, #0891B2); }
+.avatarGrad3 { background: linear-gradient(135deg, #14B8A6, #059669); }
+.avatarGrad4 { background: linear-gradient(135deg, #F43F5E, #EC4899); }
+.avatarGrad5 { background: linear-gradient(135deg, #F59E0B, #F97316); }
+.avatarGrad6 { background: linear-gradient(135deg, #06B6D4, #3B82F6); }
+.avatarGrad7 { background: linear-gradient(135deg, #D946EF, #F43F5E); }
+
+// Tooltip
+.tooltip {
+  position: absolute;
+  left: 46px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  background: $color-surface;
+  border: 1px solid rgba($color-primary, 0.3);
+  border-radius: 10px;
+  padding: 10px 14px;
+  width: 172px;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+.userName {
+  color: $color-text;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.roleBadge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 5px;
+  margin-top: 3px;
+}
+
+.roleSuperAdmin { background: rgba(168, 85, 247, 0.15); color: #C084FC; border: 1px solid rgba(168, 85, 247, 0.3); }
+.roleAdmin      { background: rgba($color-accent, 0.15);  color: $color-accent-light; border: 1px solid rgba($color-accent, 0.3); }
+.roleStaff      { background: rgba(100, 116, 139, 0.15); color: #94A3B8; border: 1px solid rgba(100, 116, 139, 0.3); }
+
+// ── Action Badges ─────────────────────────────────────────────────────────────
+.actionBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  font-family: $font-body;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: currentColor;
+}
+
+.actionLogin          { background: rgba(16,185,129,0.1);  color: #34D399; border-color: rgba(16,185,129,0.25);  }
+.actionLogout         { background: rgba(100,116,139,0.1); color: #94A3B8; border-color: rgba(100,116,139,0.25); }
+.actionApprove        { background: rgba(59,130,246,0.1);  color: #60A5FA; border-color: rgba(59,130,246,0.25);  }
+.actionReject         { background: rgba(239,68,68,0.1);   color: #F87171; border-color: rgba(239,68,68,0.25);   }
+.actionBan            { background: rgba(245,158,11,0.1);  color: #FCD34D; border-color: rgba(245,158,11,0.25);  }
+.actionFeatureToggle  { background: rgba(168,85,247,0.1);  color: #C084FC; border-color: rgba(168,85,247,0.25);  }
+.actionCreate         { background: rgba(6,182,212,0.1);   color: #22D3EE; border-color: rgba(6,182,212,0.25);   }
+.actionUpdate         { background: rgba(99,102,241,0.1);  color: #F9A8D4; border-color: rgba(99,102,241,0.25);  }
+.actionDelete         { background: rgba(244,63,94,0.1);   color: #FB7185; border-color: rgba(244,63,94,0.25);   }
+
+// ── Other Columns ─────────────────────────────────────────────────────────────
+.target {
+  color: $color-text;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ipCode {
+  background: $color-surface2;
+  color: $color-text-dim;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: monospace;
+  border: 1px solid $color-border;
+}
+
+.timeMain { color: $color-text; font-size: 12px; line-height: 1.4; }
+.timeDate { color: $color-text-dim; font-size: 10px; margin-top: 2px; }
+
+// ── Pagination ────────────────────────────────────────────────────────────────
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.paginationInfo {
+  font-size: 12px;
+  color: rgba($color-text-dim, 0.5);
+
+  strong { color: $color-text-dim; font-weight: 600; }
+}
+
+.pageButtons { display: flex; align-items: center; gap: 8px; }
+
+.pageBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.05);
+  color: #4B5563;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  font-family: $font-body;
+
+  &:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); color: $color-text; }
+  &:disabled { opacity: 0.3; cursor: not-allowed; }
+}
+
+.pageBtnActive {
+  background: linear-gradient(135deg, $color-primary, #F43F5E) !important;
+  color: white !important;
+  box-shadow: 0 4px 14px rgba($color-primary, 0.4);
+}
+
+// ── Modal ─────────────────────────────────────────────────────────────────────
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.modalBox {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  box-shadow: $shadow-lg;
+  animation: modalIn 0.2s ease-out;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.modalTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  h3 { color: $color-text; font-size: 15px; font-weight: 700; }
+  span { color: $color-text-dim; font-size: 11px; margin-top: 2px; display: block; }
+}
+
+.modalIcon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba($color-primary, 0.15);
+  border: 1px solid rgba($color-primary, 0.3);
+  color: $color-primary-light;
+  flex-shrink: 0;
+}
+
+.modalClose {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.05);
+  color: #6B7280;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+
+  &:hover { background: rgba(255, 255, 255, 0.1); color: white; }
+}
+
+.modalBody { padding: 20px 24px; }
+
+.modalBadges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.levelBadge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 9px;
+}
+
+.levelInfo    { background: rgba(99,102,241,0.12);  color: #F9A8D4; }
+.levelSuccess { background: rgba(16,185,129,0.12);  color: #34D399; }
+.levelWarning { background: rgba(245,158,11,0.12);  color: #FCD34D; }
+.levelError   { background: rgba(239,68,68,0.12);   color: #F87171; }
+
+.modalGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.modalField {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 12px;
+
+  p {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $color-text-muted;
+    margin-bottom: 5px;
+  }
+
+  span {
+    font-size: 13px;
+    font-weight: 500;
+    color: $color-text;
+  }
+}
+
+.mono { font-family: monospace !important; }
+
+.modalDetails {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 16px;
+
+  p {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $color-text-muted;
+    margin-bottom: 6px;
+  }
+
+  span {
+    font-size: 13px;
+    color: $color-text;
+    line-height: 1.65;
+    display: block;
+  }
+}

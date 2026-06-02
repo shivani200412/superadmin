@@ -1,0 +1,103 @@
+@use 'variables' as *;
+
+// ─── Flex Utilities ───────────────────────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+// ─── Responsive Breakpoints ───────────────────────────────────────────────────
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'xs' { @media (max-width: 480px) { @content; } }
+  @else if $breakpoint == 'sm' { @media (max-width: 640px) { @content; } }
+  @else if $breakpoint == 'md' { @media (max-width: 768px) { @content; } }
+  @else if $breakpoint == 'lg' { @media (max-width: 1024px) { @content; } }
+  @else if $breakpoint == 'xl' { @media (max-width: 1280px) { @content; } }
+}
+
+// ─── Card ─────────────────────────────────────────────────────────────────────
+@mixin card-base {
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-card;
+}
+
+// ─── Glass Effect ─────────────────────────────────────────────────────────────
+@mixin glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid $color-border-light;
+}
+
+// ─── Text Truncate ────────────────────────────────────────────────────────────
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ─── Gradient Text ────────────────────────────────────────────────────────────
+@mixin gradient-text($from: $color-primary, $to: $color-accent) {
+  background: linear-gradient(135deg, $from, $to);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// ─── Scrollbar ────────────────────────────────────────────────────────────────
+@mixin custom-scrollbar {
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-track { background: $color-bg-dark; }
+  &::-webkit-scrollbar-thumb {
+    background: $color-border-light;
+    border-radius: $border-radius-full;
+    &:hover { background: $color-primary; }
+  }
+}
+
+// ─── Hover Lift ───────────────────────────────────────────────────────────────
+@mixin hover-lift {
+  transition: transform $transition-base, box-shadow $transition-base;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-lg;
+  }
+}
+
+// ─── Focus Ring ───────────────────────────────────────────────────────────────
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}
+
+// ─── Status Badge ─────────────────────────────────────────────────────────────
+@mixin status-badge($bg, $color) {
+  background: $bg;
+  color: $color;
+  padding: $spacing-xs $spacing-sm;
+  border-radius: $border-radius-full;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+}

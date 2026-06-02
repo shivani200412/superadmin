@@ -1,0 +1,21 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.card {
+  @include card-base;
+
+  &--pad-sm  { padding: $spacing-md; }
+  &--pad-md  { padding: $spacing-lg; }
+  &--pad-lg  { padding: $spacing-xl; }
+
+  &--glow {
+    box-shadow: $shadow-card, $shadow-glow;
+    border-color: rgba($color-primary, 0.2);
+  }
+
+  &--hoverable {
+    @include hover-lift;
+    cursor: pointer;
+    &:hover { border-color: $color-border-light; }
+  }
+}

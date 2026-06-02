@@ -1,0 +1,55 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: $border-radius-lg;
+  border: 1px solid $color-border;
+  @include custom-scrollbar;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $font-size-sm;
+
+  thead {
+    background: rgba($color-bg-hover, 0.6);
+    border-bottom: 1px solid $color-border;
+
+    th {
+      padding: $spacing-md $spacing-lg;
+      text-align: left;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-semibold;
+      color: $color-text-muted;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      white-space: nowrap;
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid $color-border;
+      transition: background $transition-fast;
+
+      &:last-child { border-bottom: none; }
+      &:hover { background: $color-bg-hover; }
+    }
+
+    td {
+      padding: $spacing-md $spacing-lg;
+      color: $color-text-primary;
+      vertical-align: middle;
+    }
+  }
+}
+
+.empty {
+  text-align: center;
+  padding: $spacing-3xl !important;
+  color: $color-text-muted;
+  font-size: $font-size-md;
+}

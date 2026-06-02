@@ -1,0 +1,88 @@
+@use 'variables' as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $font-body;
+  background: $color-bg;
+  background-image: $color-bg-gradient;
+  background-attachment: fixed;
+  color: $color-text;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  height: 100vh;
+  overflow: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .outfit {
+  font-family: $font-display;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  transition: $transition-base;
+  
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: $transition-base;
+}
+
+// ─── Glassmorphism Utilities ──────────────────────────────────────────────────
+.glass-card {
+  background: $glass-bg;
+  backdrop-filter: $glass-blur;
+  -webkit-backdrop-filter: $glass-blur;
+  border: 1px solid $glass-border;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-glass;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+// ─── Custom Scrollbar ────────────────────────────────────────────────────────
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { 
+  background: rgba($color-primary, 0.1); 
+  border-radius: 10px; 
+  &:hover { background: rgba($color-primary, 0.3); }
+}
+
+// ─── Animations ──────────────────────────────────────────────────────────────
+.page-enter {
+  animation: pageFadeIn 0.5s $transition-bounce;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+// ─── Utility ──────────────────────────────────────────────────────────────────
+.text-dim { color: $color-text-dim; }
+.primary-text { color: $color-primary; }
+.shadow-premium { box-shadow: $shadow-premium; }
+.rounded-lg { border-radius: $radius-lg; }

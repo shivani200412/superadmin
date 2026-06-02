@@ -1,0 +1,42 @@
+$accent: #7c4dff; $border: #e2e8f0; $text: #1e293b; $dim: #64748b; $r: 14px;
+
+.page { display: flex; flex-direction: column; gap: 20px; max-width: 800px; }
+.header { }
+.title    { font-size: 24px; font-weight: 800; color: $text; margin: 0 0 4px; }
+.subtitle { font-size: 13.5px; color: $dim; }
+
+.statusCard { background: #fff; border: 1px solid $border; border-radius: $r; padding: 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.statusLeft { display: flex; align-items: center; gap: 16px; }
+.statusIcon { width: 56px; height: 56px; background: rgba($accent, 0.1); color: $accent; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+.statusTitle { font-size: 16px; font-weight: 700; color: $text; margin-bottom: 3px; }
+.statusTime  { font-size: 13px; color: $dim; margin-bottom: 5px; }
+.statusOk    { display: flex; align-items: center; gap: 5px; font-size: 12.5px; color: #10b981; font-weight: 600; }
+.backupBtn {
+  display: flex; align-items: center; gap: 8px; background: $accent; color: #fff; border: none;
+  border-radius: 10px; padding: 12px 22px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  &:hover:not(:disabled) { background: #6c3ef0; }
+  &:disabled { opacity: 0.7; cursor: default; }
+}
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.configCard { background: #fff; border: 1px solid $border; border-radius: $r; padding: 22px; }
+.cardTitle  { font-size: 15px; font-weight: 700; color: $text; margin: 0 0 16px; }
+.configGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; @media (max-width: 640px) { grid-template-columns: repeat(2, 1fr); } }
+.configItem  { }
+.configLabel { font-size: 11.5px; font-weight: 600; color: $dim; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+.configVal   { font-size: 14px; font-weight: 700; color: $text; }
+
+.historyList { background: #fff; border: 1px solid $border; border-radius: $r; overflow: hidden; }
+.historyRow {
+  display: flex; align-items: center; justify-content: space-between; padding: 14px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  &:last-child { border-bottom: none; }
+  &:hover { background: #fafafa; }
+}
+.historyLeft { display: flex; align-items: center; gap: 14px; }
+.historyStatus { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; &.success { background: #ecfdf5; color: #10b981; } &.failed { background: #fef2f2; color: #ef4444; } }
+.historyType { font-size: 13.5px; font-weight: 600; color: $text; margin-bottom: 2px; }
+.historyDate { display: flex; align-items: center; gap: 4px; font-size: 12px; color: $dim; }
+.dlBtn { display: flex; align-items: center; gap: 6px; padding: 7px 14px; background: rgba($accent, 0.08); color: $accent; border: none; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; &:hover { background: rgba($accent, 0.15); } }
+.failedBadge { background: rgba(#ef4444, 0.08); color: #ef4444; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 6px; }

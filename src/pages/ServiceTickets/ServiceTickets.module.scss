@@ -1,0 +1,678 @@
+@use '../../styles/variables' as *;
+
+// ── Container ─────────────────────────────────────────────────────────────────
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+// ── Page Header ───────────────────────────────────────────────────────────────
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.pageTitle {
+  font-size: clamp(22px, 5vw, 28px);
+  font-weight: 800;
+  color: $color-text;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
+.pageSubtitle {
+  font-size: 13px;
+  color: $color-text-dim;
+  margin-top: 5px;
+}
+
+.headerActions { display: flex; align-items: center; gap: 12px; }
+
+// ── Filter Dropdown ───────────────────────────────────────────────────────────
+.filterDropdown { position: relative; }
+
+.filterToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid $color-border;
+  background: $color-surface;
+  color: $color-text-dim;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: $font-body;
+  transition: border-color 0.15s, color 0.15s;
+
+  &:hover { border-color: rgba($color-primary, 0.4); color: $color-text; }
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 160px;
+  background: $color-surface2;
+  border: 1px solid $color-border;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 50;
+  box-shadow: $shadow-md;
+}
+
+.dropdownItem {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 13px;
+  color: $color-text-dim;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: $font-body;
+  transition: background 0.1s, color 0.1s;
+
+  &:hover { background: rgba(255, 255, 255, 0.05); color: $color-text; }
+}
+
+.dropdownActive { color: $color-primary-light; background: rgba($color-primary, 0.08) !important; }
+
+// ── Stats ─────────────────────────────────────────────────────────────────────
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.statCard {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: $shadow-sm;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.statTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.statLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba($color-text-dim, 0.5);
+}
+
+.statIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statValue {
+  font-size: 26px;
+  font-weight: 800;
+  color: $color-text;
+  font-family: $font-display;
+  line-height: 1;
+}
+
+// Accent variants using new palette
+.statViolet {
+  .statIcon { background: rgba($color-primary, 0.15); color: $color-primary-light; }
+  &:hover { border-color: rgba($color-primary, 0.35); box-shadow: 0 4px 20px rgba($color-primary, 0.15); }
+}
+.statAmber {
+  .statIcon { background: rgba(245, 158, 11, 0.15); color: #FCD34D; }
+  &:hover { border-color: rgba(245, 158, 11, 0.3);  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.15); }
+}
+.statTeal {
+  .statIcon { background: rgba(0, 206, 201, 0.15); color: #5EEAD4; }
+  &:hover { border-color: rgba(0, 206, 201, 0.3);  box-shadow: 0 4px 20px rgba(0, 206, 201, 0.15); }
+}
+.statGreen {
+  .statIcon { background: rgba(0, 184, 148, 0.15); color: #34D399; }
+  &:hover { border-color: rgba(0, 184, 148, 0.3);  box-shadow: 0 4px 20px rgba(0, 184, 148, 0.15); }
+}
+
+// ── Main Grid ─────────────────────────────────────────────────────────────────
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 20px;
+  align-items: start;
+}
+
+// ── Table Card ────────────────────────────────────────────────────────────────
+.tableCard {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid $color-border;
+}
+
+.cardTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.cardCount {
+  font-size: 11px;
+  font-weight: 600;
+  color: $color-text-dim;
+  background: $color-surface2;
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+
+.tableWrap { overflow-x: auto; }
+
+.table { width: 100%; border-collapse: collapse; }
+
+.tableHeadRow { border-bottom: 1px solid $color-border; }
+
+.th {
+  text-align: left;
+  padding: 12px 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba($color-text-dim, 0.45);
+  white-space: nowrap;
+}
+
+.tableRow {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background 0.15s;
+  &:hover { background: rgba($color-primary, 0.06); }
+  &:last-child { border-bottom: none; }
+}
+
+.rowOdd { background: rgba(255, 255, 255, 0.015); }
+.td { padding: 14px 20px; vertical-align: middle; }
+
+// ── Ticket Column ─────────────────────────────────────────────────────────────
+.ticketId {
+  font-size: 12px;
+  font-weight: 700;
+  color: $color-primary-light;
+  font-family: monospace;
+  margin-bottom: 4px;
+}
+
+// ── Status Badges ─────────────────────────────────────────────────────────────
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: currentColor;
+}
+
+.statusPending     { background: rgba($color-warning, 0.1);  color: $color-warning; border-color: rgba($color-warning, 0.25);  }
+.statusInProgress  { background: rgba($color-info, 0.1);     color: $color-info;    border-color: rgba($color-info, 0.25);     }
+.statusResolved    { background: rgba($color-success, 0.1);  color: $color-success; border-color: rgba($color-success, 0.25);  }
+
+// ── Priority Badges ───────────────────────────────────────────────────────────
+.priorityBadge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-top: 3px;
+}
+
+.priorityHigh   { background: rgba($color-danger, 0.12); color: $color-danger; }
+.priorityMedium { background: rgba($color-warning, 0.12); color: $color-warning; }
+.priorityLow    { background: rgba($color-primary, 0.12); color: $color-primary-light; }
+
+// ── Salon Cell ────────────────────────────────────────────────────────────────
+.salonCell {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.salonIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, $color-primary, $color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.salonName { font-size: 13px; font-weight: 600; color: $color-text; }
+
+// ── Issue Column ──────────────────────────────────────────────────────────────
+.issueText {
+  font-size: 13px;
+  color: $color-text;
+  font-weight: 500;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.assignedTo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: $color-text-dim;
+  margin-top: 3px;
+}
+
+.unassigned { color: rgba($color-text-dim, 0.4); font-style: italic; }
+
+// ── Action Buttons ────────────────────────────────────────────────────────────
+.actions { display: flex; align-items: center; gap: 6px; }
+
+.actionView, .actionAssign, .actionResolve {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: $font-body;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.actionView    { background: rgba($color-primary, 0.1);  color: $color-primary-light; &:hover { background: rgba($color-primary, 0.2);  } }
+.actionAssign  { background: rgba($color-accent, 0.1);   color: $color-accent;       &:hover { background: rgba($color-accent, 0.2);   } }
+.actionResolve { background: rgba($color-success, 0.1);  color: $color-success;      &:hover { background: rgba($color-success, 0.2);  } }
+
+// ── Staff Panel ───────────────────────────────────────────────────────────────
+.staffPanel {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+}
+
+.staffCards { padding: 8px 0; }
+
+.staffCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.15s;
+  &:hover { background: rgba(255, 255, 255, 0.03); }
+  &:last-child { border-bottom: none; }
+}
+
+.staffCardLeft { display: flex; align-items: center; gap: 10px; }
+.staffCardRight { text-align: right; }
+
+.staffCardAvatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.avatarActive { background: linear-gradient(135deg, $color-accent, $color-accent-dark); }
+.avatarBusy   { background: linear-gradient(135deg, $color-danger, $color-danger-dark); }
+
+.staffCardName { font-size: 13px; font-weight: 600; color: $color-text; }
+.staffCardSpec { font-size: 11px; color: $color-text-dim; margin-top: 1px; }
+
+.staffStatusBadge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badgeActive { background: rgba($color-success, 0.12); color: $color-success; }
+.badgeBusy   { background: rgba($color-danger, 0.12); color: $color-danger; }
+
+.ticketCount { font-size: 11px; color: $color-text-dim; margin-top: 4px; }
+
+// ── Timeline ──────────────────────────────────────────────────────────────────
+.timeline {
+  padding: 16px 20px;
+  border-top: 1px solid $color-border;
+}
+
+.timelineTitle {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba($color-text-dim, 0.5);
+  margin-bottom: 14px;
+}
+
+.timelineItem {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+  &:last-child { margin-bottom: 0; }
+}
+
+.timelineDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34D399;
+  margin-top: 4px;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+}
+
+.timelineText {
+  font-size: 12px;
+  color: $color-text;
+  line-height: 1.4;
+
+  strong { color: $color-text; font-weight: 600; }
+}
+
+.timelineTime { font-size: 11px; color: rgba($color-text-dim, 0.5); margin-top: 2px; }
+
+// ── Modals ────────────────────────────────────────────────────────────────────
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.modalBox {
+  width: 100%;
+  max-width: 460px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  box-shadow: $shadow-lg;
+  animation: modalIn 0.2s ease-out;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.modalTitle {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  h3 { color: $color-text; font-size: 15px; font-weight: 700; }
+  span { color: $color-text-dim; font-size: 11px; margin-top: 2px; display: block; }
+}
+
+.modalIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba($color-primary, 0.15);
+  border: 1px solid rgba($color-primary, 0.3);
+  color: $color-primary-light;
+  flex-shrink: 0;
+}
+
+.modalClose {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: none;
+  background: rgba(255, 255, 255, 0.05);
+  color: #6B7280;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  &:hover { background: rgba(255, 255, 255, 0.1); color: white; }
+}
+
+.modalBody { padding: 18px 22px; }
+
+.issuePreview {
+  font-size: 13px;
+  color: #94A3B8;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.assignLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-text-muted;
+  margin-bottom: 10px;
+}
+
+.staffList { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+
+.staffOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  font-family: $font-body;
+  transition: all 0.15s;
+  text-align: left;
+  width: 100%;
+
+  &:hover { border-color: rgba(236, 72, 153, 0.3); background: rgba(236, 72, 153, 0.06); }
+}
+
+.staffSelected {
+  border-color: rgba(236, 72, 153, 0.5) !important;
+  background: rgba(236, 72, 153, 0.1) !important;
+}
+
+.staffAvatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, $color-primary, $color-primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.staffMeta { flex: 1; }
+.staffName { font-size: 13px; font-weight: 600; color: $color-text; }
+.staffSpec { font-size: 11px; color: $color-text-dim; margin-top: 1px; }
+
+.staffStatus {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 5px;
+  text-transform: capitalize;
+}
+
+.staffActive { background: rgba($color-success,0.12); color: $color-success; }
+.staffBusy   { background: rgba($color-danger,0.12); color: $color-danger; }
+
+.checkmark { color: #A78BFA; margin-left: auto; }
+
+.modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.cancelBtn {
+  padding: 8px 16px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  color: $color-text-dim;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: $font-body;
+  transition: all 0.15s;
+  &:hover { color: $color-text; background: rgba(255, 255, 255, 0.1); }
+}
+
+.assignBtn {
+  padding: 8px 18px;
+  border-radius: 9px;
+  border: none;
+  background: linear-gradient(135deg, $color-primary, $color-primary-dark);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: $font-body;
+  transition: all 0.15s;
+  box-shadow: 0 4px 14px rgba($color-primary, 0.35);
+  &:hover { box-shadow: 0 6px 20px rgba($color-primary, 0.5); }
+  &:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+}
+
+.resolveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 9px;
+  border: none;
+  background: linear-gradient(135deg, #00B894, #00CEC9);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: $font-body;
+  transition: all 0.15s;
+  box-shadow: 0 4px 14px rgba(0, 184, 148, 0.3);
+  &:hover { box-shadow: 0 6px 20px rgba(0, 184, 148, 0.45); }
+}
+
+// ── Detail Modal specifics ────────────────────────────────────────────────────
+.detailBadges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.detailSection {
+  margin-bottom: 14px;
+}
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.detailField {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 9px;
+  padding: 11px;
+}
+
+.fieldLabel {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-text-muted;
+  margin-bottom: 4px;
+}
+
+.fieldValue { font-size: 13px; font-weight: 500; color: $color-text; }
+.fieldDescription { font-size: 13px; color: #94A3B8; line-height: 1.6; font-weight: 400 !important; }

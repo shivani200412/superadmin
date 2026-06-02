@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalonHub | Super Admin Dashboard</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Colors */
+            --bg: #0a0b0f;
+            --surface: #12141a;
+            --surface2: #1a1d26;
+            --surface3: #22263a;
+            --primary: #6c63ff;
+            --primary-glow: rgba(108, 99, 255, 0.2);
+            --accent: #00d4aa;
+            --danger: #ff4d6d;
+            --warning: #ffb703;
+            --success: #06d6a0;
+            --info: #4cc9f0;
+            --text: #ffffff;
+            --text-dim: #8e9196;
+            --border: rgba(255, 255, 255, 0.08);
+            
+            /* Layout */
+            --sidebar-width: 220px;
+            --sidebar-collapsed: 64px;
+            --navbar-height: 64px;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            
+            /* Transitions */
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 600px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        h1, h2, h3, .syne {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        /* --- Scrollbar --- */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--surface3); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            transition: width var(--transition);
+            position: relative;
+            z-index: 100;
+        }
+
+        .sidebar.collapsed {
+            width: var(--sidebar-collapsed);
+        }
+
+        .logo-container {
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 4px 12px var(--primary-glow);
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            letter-spacing: -0.5px;
+            transition: opacity 0.2s;
+        }
+
+        .sidebar.collapsed .logo-text { opacity: 0; pointer-events: none; }
+
+        .nav-sections {
+            flex: 1;
+            padding: 16px 0;
+            overflow-y: auto;
+        }
+
+        .nav-section-label {
+            padding: 0 24px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .sidebar.collapsed .nav-section-label { display: none; }
+
+        .nav-item {
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-dim);
+            text-decoration: none;
+            position: relative;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            background: var(--primary-glow);
+        }
+
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20%;
+            bottom: 20%;
+            width: 4px;
+            background: var(--primary);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .nav-icon { width: 20px; display: flex; justify-content: center; font-size: 18px; }
+        .nav-label { transition: opacity 0.2s; white-space: nowrap; }
+        .sidebar.collapsed .nav-label { opacity: 0; pointer-events: none; }
+
+        .badge {
+            margin-left: auto;
+            background: var(--primary);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+
+        .sidebar-footer {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .user-profile-sm {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--surface2);
+            padding: 8px;
+            border-radius: 12px;
+        }
+
+        .avatar-sm {
+            width: 32px;
+            height: 32px;
+            background: var(--info);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .user-info-sm { display: flex; flex-direction: column; overflow: hidden; }
+        .user-name-sm { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .user-role-sm { font-size: 11px; color: var(--text-dim); }
+
+        .sidebar.collapsed .user-info-sm { display: none; }
+
+        /* --- Main Content --- */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--bg);
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            height: var(--navbar-height);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            background: var(--surface);
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 20px; }
+        .toggle-sidebar { color: var(--text-dim); font-size: 20px; }
+        .breadcrumb { font-size: 13px; color: var(--text-dim); }
+        .breadcrumb span { color: var(--text); font-weight: 600; }
+
+        .nav-right { display: flex; align-items: center; gap: 16px; }
+        .nav-action-btn { color: var(--text-dim); font-size: 18px; position: relative; }
+        .nav-action-btn .dot {
+            position: absolute; top: -2px; right: -2px;
+            width: 8px; height: 8px; background: var(--danger);
+            border-radius: 50%; border: 2px solid var(--surface);
+        }
+
+        .profile-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--surface2);
+            padding: 4px 12px 4px 4px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+        }
+
+        .avatar-xs { width: 24px; height: 24px; background: var(--info); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+
+        /* --- Content Area --- */
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            position: relative;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header { margin-bottom: 24px; }
+        .page-title { font-size: 28px; margin-bottom: 4px; }
+        .page-desc { font-size: 14px; color: var(--text-dim); }
+
+        /* --- Components --- */
+        .grid { display: grid; gap: 20px; }
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+        }
+
+        .stat-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+        .stat-icon {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+        }
+        .stat-label { font-size: 12px; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.5px; }
+        .stat-value { font-size: 24px; font-weight: 800; margin-bottom: 4px; font-family: 'Syne'; }
+        .stat-change { font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+        .stat-change.up { color: var(--success); }
+        .stat-change.down { color: var(--danger); }
+
+        /* --- Tables --- */
+        .table-container { background: var(--surface); border-radius: var(--radius-md); border: 1px solid var(--border); overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { padding: 16px; font-size: 12px; color: var(--text-dim); font-weight: 600; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+        td { padding: 14px 16px; font-size: 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(255,255,255,0.02); }
+
+        .user-cell { display: flex; align-items: center; gap: 12px; }
+        .user-meta { display: flex; flex-direction: column; }
+        .user-name { font-weight: 600; }
+        .user-email { font-size: 12px; color: var(--text-dim); }
+
+        /* --- Badges --- */
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+            text-transform: capitalize;
+        }
+        .status-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+
+        .st-active { background: rgba(6, 214, 160, 0.1); color: var(--success); }
+        .st-active::before { background: var(--success); }
+        .st-inactive { background: rgba(142, 145, 150, 0.1); color: var(--text-dim); }
+        .st-inactive::before { background: var(--text-dim); }
+        .st-pending { background: rgba(255, 183, 3, 0.1); color: var(--warning); }
+        .st-pending::before { background: var(--warning); }
+        .st-suspended { background: rgba(255, 77, 109, 0.1); color: var(--danger); }
+        .st-suspended::before { background: var(--danger); }
+        .st-rejected { background: rgba(255, 77, 109, 0.1); color: var(--danger); }
+        .st-rejected::before { background: var(--danger); }
+
+        .role-badge { padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+        .rb-super_admin { background: rgba(108, 99, 255, 0.15); color: var(--primary); }
+        .rb-admin { background: rgba(76, 201, 240, 0.15); color: var(--info); }
+        .rb-staff { background: rgba(0, 212, 170, 0.15); color: var(--accent); }
+        .rb-customer { background: rgba(255, 255, 255, 0.1); color: var(--text-dim); }
+
+        /* --- Controls --- */
+        .btn {
+            padding: 8px 16px; border-radius: 30px; font-size: 13px; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-sm { padding: 4px 12px; font-size: 12px; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: #5a52e0; }
+        .btn-danger { background: rgba(255, 77, 109, 0.15); color: var(--danger); }
+        .btn-danger:hover { background: var(--danger); color: white; }
+        .btn-success { background: rgba(6, 214, 160, 0.15); color: var(--success); }
+        .btn-success:hover { background: var(--success); color: white; }
+        .btn-ghost { color: var(--text-dim); }
+        .btn-ghost:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+
+        .filter-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; gap: 16px; }
+        .filter-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+        .chip {
+            padding: 6px 14px; border-radius: 30px; border: 1px solid var(--border);
+            font-size: 13px; color: var(--text-dim); background: var(--surface2);
+        }
+        .chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .search-box {
+            background: var(--surface2); border: 1px solid var(--border);
+            border-radius: 30px; padding: 0 16px; display: flex; align-items: center; gap: 10px;
+            width: 300px; height: 38px;
+        }
+        .search-box input {
+            background: none; border: none; color: white; font-family: inherit; font-size: 13px; width: 100%; outline: none;
+        }
+
+        .toggle {
+            position: relative; width: 36px; height: 20px;
+            background: var(--surface3); border-radius: 20px;
+            transition: var(--transition);
+        }
+        .toggle::after {
+            content: ''; position: absolute; top: 2px; left: 2px;
+            width: 16px; height: 16px; background: white; border-radius: 50%;
+            transition: var(--transition);
+        }
+        .toggle.on { background: var(--primary); }
+        .toggle.on::after { transform: translateX(16px); }
+        .toggle.disabled { opacity: 0.3; cursor: not-allowed; }
+
+        /* --- Charts --- */
+        .chart-container { height: 160px; display: flex; align-items: flex-end; justify-content: space-around; padding-top: 20px; }
+        .bar-group { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 12%; }
+        .bar { width: 100%; background: var(--primary); border-radius: 4px 4px 0 0; position: relative; transition: height 1s; }
+        .bar::before {
+            content: attr(data-value); position: absolute; top: -20px; left: 50%;
+            transform: translateX(-50%); font-size: 10px; font-weight: 700; color: var(--text);
+        }
+        .bar-label { font-size: 10px; color: var(--text-dim); font-weight: 600; }
+
+        .donut-wrapper { display: flex; align-items: center; gap: 20px; }
+        .donut-svg { transform: rotate(-90deg); }
+        .legend { display: flex; flex-direction: column; gap: 8px; }
+        .legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+        .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+        /* --- Modal --- */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center;
+            z-index: 1000; animation: fadeIn 0.2s;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+            width: 500px; max-width: 90%; overflow: hidden; animation: zoomIn 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+        }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .modal-header { padding: 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
+        .modal-body { padding: 24px; }
+        .modal-footer { padding: 20px 24px; border-top: 1px solid var(--border); background: var(--surface2); display: flex; justify-content: flex-end; gap: 12px; }
+        
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; }
+        .detail-item label { display: block; font-size: 11px; color: var(--text-dim); text-transform: uppercase; margin-bottom: 4px; font-weight: 700; }
+        .detail-item p { font-size: 14px; font-weight: 600; }
+
+        .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+        .tag { background: var(--surface3); padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+
+        /* --- Feature Control --- */
+        .category-block { margin-bottom: 32px; }
+        .category-title { font-size: 16px; margin-bottom: 16px; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .feature-row { display: grid; grid-template-columns: 1fr 100px 100px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+        .feature-info h4 { font-size: 14px; margin-bottom: 2px; }
+        .feature-info p { font-size: 12px; color: var(--text-dim); }
+        .toggle-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .toggle-cell span { font-size: 10px; font-weight: 700; color: var(--text-dim); }
+
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-container">
+            <div class="logo-icon">SA</div>
+            <div class="logo-text syne">SalonHub</div>
+        </div>
+
+        <div class="nav-sections">
+            <span class="nav-section-label">Overview</span>
+            <a href="#" class="nav-item active" onclick="switchPage('dashboard', this)">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Dashboard</span>
+            </a>
+
+            <span class="nav-section-label">Management</span>
+            <a href="#" class="nav-item" onclick="switchPage('users', this)">
+                <span class="nav-icon">👥</span>
+                <span class="nav-label">Users</span>
+                <span class="badge">8</span>
+            </a>
+            <a href="#" class="nav-item" onclick="switchPage('salons', this)">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Salons</span>
+                <span class="badge">2</span>
+            </a>
+
+            <span class="nav-section-label">Control</span>
+            <a href="#" class="nav-item" onclick="switchPage('features', this)">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-label">Feature Control</span>
+            </a>
+            <a href="#" class="nav-item" onclick="switchPage('logs', this)">
+                <span class="nav-icon">📄</span>
+                <span class="nav-label">System Logs</span>
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="user-profile-sm">
+                <div class="avatar-sm">AK</div>
+                <div class="user-info-sm">
+                    <span class="user-name-sm">Aryan Kapoor</span>
+                    <span class="user-role-sm">Super Admin</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="nav-left">
+                <button class="toggle-sidebar" onclick="toggleSidebar()">☰</button>
+                <div class="breadcrumb">Super Admin / <span id="breadcrumb-page">Dashboard</span></div>
+            </div>
+            <div class="nav-right">
+                <button class="nav-action-btn">🔍</button>
+                <button class="nav-action-btn">🔔<span class="dot"></span></button>
+                <div class="profile-chip">
+                    <div class="avatar-xs">AK</div>
+                    <span>Aryan</span>
+                    <span style="font-size: 10px; opacity: 0.5;">▼</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            
+            <!-- PAGE: DASHBOARD -->
+            <div id="page-dashboard" class="page active">
+                <div class="page-header">
+                    <h2 class="page-title">Dashboard</h2>
+                    <p class="page-desc">Welcome back, Aryan. Here's what's happening today.</p>
+                </div>
+
+                <div class="grid grid-4" style="margin-bottom: 24px;">
+                    <div class="card">
+                        <div class="stat-card-top">
+                            <div class="stat-label">Total Users</div>
+                            <div class="stat-icon" style="background: rgba(108, 99, 255, 0.1); color: var(--primary);">👥</div>
+                        </div>
+                        <div class="stat-value">3,842</div>
+                        <div class="stat-change up">▲ +12.4% <span style="color: var(--text-dim); font-weight: 400;">this month</span></div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-card-top">
+                            <div class="stat-label">Total Salons</div>
+                            <div class="stat-icon" style="background: rgba(0, 212, 170, 0.1); color: var(--accent);">🏠</div>
+                        </div>
+                        <div class="stat-value">284</div>
+                        <div class="stat-change up">▲ +8.7% <span style="color: var(--text-dim); font-weight: 400;">this month</span></div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-card-top">
+                            <div class="stat-label">Active Subscriptions</div>
+                            <div class="stat-icon" style="background: rgba(255, 183, 3, 0.1); color: var(--warning);">⚡</div>
+                        </div>
+                        <div class="stat-value">217</div>
+                        <div class="stat-change up">▲ +15.2% <span style="color: var(--text-dim); font-weight: 400;">this month</span></div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-card-top">
+                            <div class="stat-label">Total Revenue</div>
+                            <div class="stat-icon" style="background: rgba(255, 77, 109, 0.1); color: var(--danger);">💰</div>
+                        </div>
+                        <div class="stat-value">₹1.87Cr</div>
+                        <div class="stat-change up">▲ +22.8% <span style="color: var(--text-dim); font-weight: 400;">this month</span></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-2" style="margin-bottom: 24px;">
+                    <div class="card">
+                        <div class="stat-card-top">
+                            <h3 style="font-size: 16px;">Revenue Overview</h3>
+                            <div class="chip btn-sm" style="font-size: 10px;">Last 6 months</div>
+                        </div>
+                        <div class="chart-container" id="revenue-chart">
+                            <!-- JS will inject bars -->
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 style="font-size: 16px; margin-bottom: 20px;">Salon Status</h3>
+                        <div class="donut-wrapper">
+                            <svg width="120" height="120" class="donut-svg">
+                                <circle cx="60" cy="60" r="50" fill="transparent" stroke="var(--surface3)" stroke-width="12"></circle>
+                                <circle id="donut-segment" cx="60" cy="60" r="50" fill="transparent" stroke="var(--accent)" stroke-width="12" stroke-dasharray="238.7 314" stroke-linecap="round"></circle>
+                                <text x="60" y="65" text-anchor="middle" fill="white" font-weight="800" font-size="16" transform="rotate(90 60 60)">284</text>
+                            </svg>
+                            <div class="legend">
+                                <div class="legend-item"><div class="legend-dot" style="background: var(--accent);"></div> Active (76%)</div>
+                                <div class="legend-item"><div class="legend-dot" style="background: var(--warning);"></div> Pending (15%)</div>
+                                <div class="legend-item"><div class="legend-dot" style="background: var(--danger);"></div> Other (9%)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="font-size: 16px; margin-bottom: 16px;">Recent Activity</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Action</th>
+                                    <th>Target</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-activity-body">
+                                <!-- JS Injected -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE: USERS -->
+            <div id="page-users" class="page">
+                <div class="page-header">
+                    <h2 class="page-title">User Management</h2>
+                    <p class="page-desc">Manage system users, permissions, and account status.</p>
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-chips">
+                        <button class="chip active">All</button>
+                        <button class="chip">Admin</button>
+                        <button class="chip">Staff</button>
+                        <button class="chip">Customer</button>
+                    </div>
+                    <div class="search-box">
+                        <span>🔍</span>
+                        <input type="text" placeholder="Search by name or email..." onkeyup="filterUsers(this.value)">
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Last Login</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-table-body">
+                            <!-- JS Injected -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PAGE: SALONS -->
+            <div id="page-salons" class="page">
+                <div class="page-header">
+                    <h2 class="page-title">Salon Management</h2>
+                    <p class="page-desc">Approve new salons and monitor business performance.</p>
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-chips">
+                        <button class="chip active">All</button>
+                        <button class="chip">Active</button>
+                        <button class="chip">Pending</button>
+                        <button class="chip">Rejected</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Salon</th>
+                                <th>Location</th>
+                                <th>Bookings</th>
+                                <th>Revenue</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salon-table-body">
+                            <!-- JS Injected -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PAGE: FEATURE CONTROL -->
+            <div id="page-features" class="page">
+                <div class="page-header">
+                    <h2 class="page-title">Feature Control</h2>
+                    <p class="page-desc">Toggle modules and features for different user levels.</p>
+                </div>
+
+                <div id="feature-list-container">
+                    <!-- JS Injected -->
+                </div>
+            </div>
+
+            <!-- PAGE: LOGS -->
+            <div id="page-logs" class="page">
+                <div class="page-header">
+                    <h2 class="page-title">System Logs</h2>
+                    <p class="page-desc">Audit trail of all administrative actions and security events.</p>
+                </div>
+
+                <div class="filter-row">
+                    <select class="chip" onchange="filterLogs(this.value)" style="outline: none; cursor: pointer;">
+                        <option value="all">All Actions</option>
+                        <option value="approve">Approvals</option>
+                        <option value="reject">Rejections</option>
+                        <option value="delete">Deletions</option>
+                        <option value="security">Security</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>Target</th>
+                                <th>IP Address</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logs-table-body">
+                            <!-- JS Injected -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal for Salon Details -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 id="modal-title" class="syne">Salon Details</h3>
+                <button onclick="closeModal()" style="font-size: 20px; color: var(--text-dim);">✕</button>
+            </div>
+            <div class="modal-body" id="modal-content">
+                <!-- JS Injected -->
+            </div>
+            <div class="modal-footer" id="modal-actions">
+                <!-- JS Injected -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- State ---
+        let users = [
+            { id: 1, name: 'Aria Sharma', email: 'aria@luxe.io', role: 'admin', status: 'active', lastLogin: '2 mins ago' },
+            { id: 2, name: 'Jake Rivera', email: 'jake@glam.com', role: 'staff', status: 'active', lastLogin: '1 hr ago' },
+            { id: 3, name: 'Nina Kapoor', email: 'nina@bliss.in', role: 'customer', status: 'inactive', lastLogin: '2 days ago' },
+            { id: 4, name: 'Sam Wu', email: 'sam@studio.co', role: 'admin', status: 'suspended', lastLogin: '5 mins ago' },
+            { id: 5, name: 'Lena Müller', email: 'lena@hair.de', role: 'staff', status: 'active', lastLogin: '10 mins ago' },
+            { id: 6, name: 'Carlos Diaz', email: 'cdiaz@salon.mx', role: 'customer', status: 'active', lastLogin: '3 hrs ago' },
+            { id: 7, name: 'Priya Nair', email: 'priya@aura.in', role: 'admin', status: 'active', lastLogin: 'Just now' },
+            { id: 8, name: 'Tom Beckett', email: 'tom@cuts.uk', role: 'staff', status: 'active', lastLogin: '1 day ago' },
+        ];
+
+        let salons = [
+            { id: 101, name: 'Luxe & Co.', owner: 'Aria Sharma', location: 'Bengaluru, IN', bookings: 842, revenue: '₹12.8L', status: 'active', phone: '+91 98765 43210', rating: 4.8, services: ['Haircut', 'Color', 'Spa'] },
+            { id: 102, name: 'Glam Studio', owner: 'Sam Wu', location: 'Mumbai, IN', bookings: 120, revenue: '₹1.8L', status: 'pending', phone: '+91 87654 32109', rating: 0, services: ['Nails', 'Facial'] },
+            { id: 103, name: 'Bliss Parlour', owner: 'Nina Kapoor', location: 'Pune, IN', bookings: 2140, revenue: '₹34L', status: 'active', phone: '+91 76543 21098', rating: 4.9, services: ['Full Service', 'Wedding'] },
+            { id: 104, name: 'Chic Cuts', owner: 'Jake Rivera', location: 'San Jose, US', bookings: 0, revenue: '₹0', status: 'rejected', phone: '+1 408 555 0123', rating: 0, services: ['Haircut'] },
+            { id: 105, name: 'Aura Wellness', owner: 'Priya Nair', location: 'Chennai, IN', bookings: 560, revenue: '₹8.6L', status: 'suspended', phone: '+91 65432 10987', rating: 4.5, services: ['Spa', 'Massage'] },
+            { id: 106, name: 'Radiance', owner: 'Zara Ahmed', location: 'Dubai, UAE', bookings: 88, revenue: '₹4.2L', status: 'pending', phone: '+971 50 123 4567', rating: 0, services: ['Color', 'Styling'] },
+        ];
+
+        let features = [
+            { id: 'f1', category: 'Booking', name: 'Waitlist System', desc: 'Allow customers to join a waitlist for fully booked slots.', admin: true, staff: true },
+            { id: 'f2', category: 'Booking', name: 'Deposit Payments', desc: 'Require partial payment to confirm appointments.', admin: true, staff: false },
+            { id: 'f3', category: 'Notifications', name: 'SMS Reminders', desc: 'Automated text alerts sent 24hrs before booking.', admin: true, staff: true },
+            { id: 'f4', category: 'Marketing', name: 'Flash Sales', desc: 'Create limited-time discounts for slow hours.', admin: true, staff: false },
+            { id: 'f5', category: 'Operations', name: 'Inventory Sync', desc: 'Real-time stock tracking across multiple branches.', admin: true, staff: true },
+            { id: 'f6', category: 'Analytics', name: 'Competitor Tracking', desc: 'Benchmark prices against local competitors.', admin: false, staff: false },
+            { id: 'f7', category: 'Finance', name: 'Taxes & Payroll', desc: 'Calculate automated commission and tax filings.', admin: true, staff: false },
+        ];
+
+        let logs = [
+            { user: 'Aryan Kapoor', role: 'super_admin', action: 'approve', target: 'Glamour Studio', ip: '203.0.113.10', time: '08:30 AM' },
+            { user: 'Aryan Kapoor', role: 'super_admin', action: 'reject', target: 'Chic Cuts', ip: '203.0.113.10', time: '09:15 AM' },
+            { user: 'Sam Wu', role: 'admin', action: 'create', target: 'User: Jake Rivera', ip: '10.0.0.8', time: '10:05 AM' },
+            { user: 'Aria Sharma', role: 'admin', action: 'update', target: 'Pricing: Global', ip: '192.168.1.5', time: '11:20 AM' },
+            { user: 'Aryan Kapoor', role: 'super_admin', action: 'delete', target: 'Old Logs (2023)', ip: '203.0.113.10', time: '12:45 PM' },
+            { user: 'System', role: 'super_admin', action: 'security', target: 'Multiple failed logins', ip: '45.77.12.1', time: '01:10 PM' },
+            { user: 'Priya Nair', role: 'admin', action: 'login', target: 'Admin Portal', ip: '172.16.0.4', time: '02:30 PM' },
+        ];
+
+        // --- Core Functions ---
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        }
+
+        function switchPage(pageId, element) {
+            // Update Navigation
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+
+            // Show Page
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById('page-' + pageId).classList.add('active');
+
+            // Update Breadcrumb
+            document.getElementById('breadcrumb-page').innerText = element.querySelector('.nav-label').innerText;
+        }
+
+        // --- Render Helpers ---
+        function renderDashboard() {
+            // Bar Chart
+            const chartData = [
+                { m: 'Nov', v: 45 }, { m: 'Dec', v: 52 }, { m: 'Jan', v: 48 }, 
+                { m: 'Feb', v: 65 }, { m: 'Mar', v: 82 }, { m: 'Apr', v: 95 }
+            ];
+            const container = document.getElementById('revenue-chart');
+            container.innerHTML = chartData.map(d => `
+                <div class="bar-group">
+                    <div class="bar" style="height: ${d.v}%" data-value="₹${(d.v/10).toFixed(1)}L"></div>
+                    <span class="bar-label">${d.m}</span>
+                </div>
+            `).join('');
+
+            // Recent Activity
+            const tbody = document.getElementById('recent-activity-body');
+            tbody.innerHTML = logs.slice(0, 4).map(l => `
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <div class="avatar-xs" style="background: var(--primary)">${l.user.split(' ').map(n=>n[0]).join('')}</div>
+                            <span class="user-name">${l.user}</span>
+                        </div>
+                    </td>
+                    <td><span class="status-badge st-${l.action === 'approve' ? 'active' : l.action === 'reject' ? 'suspended' : 'pending'}">${l.action}</span></td>
+                    <td>${l.target}</td>
+                    <td style="color: var(--text-dim)">${l.time}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderUsers(filtered = users) {
+            const tbody = document.getElementById('user-table-body');
+            tbody.innerHTML = filtered.map(u => `
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <div class="avatar-sm" style="background: ${u.id % 2 === 0 ? 'var(--info)' : 'var(--accent)'}">${u.name.split(' ').map(n=>n[0]).join('')}</div>
+                            <div class="user-meta">
+                                <span class="user-name">${u.name}</span>
+                                <span class="user-email">${u.email}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <select class="chip btn-sm" onchange="updateUserRole(${u.id}, this.value)" style="background: none; outline: none; border: none; cursor: pointer; color: var(--text)">
+                            <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
+                            <option value="staff" ${u.role === 'staff' ? 'selected' : ''}>Staff</option>
+                            <option value="customer" ${u.role === 'customer' ? 'selected' : ''}>Customer</option>
+                        </select>
+                    </td>
+                    <td><span class="status-badge st-${u.status}">${u.status}</span></td>
+                    <td style="color: var(--text-dim)">${u.lastLogin}</td>
+                    <td>
+                        <button class="btn btn-sm ${u.status === 'active' ? 'btn-danger' : 'btn-success'}" onclick="toggleUserStatus(${u.id})">
+                            ${u.status === 'active' ? 'Disable' : 'Enable'}
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderSalons() {
+            const tbody = document.getElementById('salon-table-body');
+            tbody.innerHTML = salons.map(s => `
+                <tr>
+                    <td>
+                        <div class="user-meta">
+                            <span class="user-name">${s.name}</span>
+                            <span class="user-email">Owner: ${s.owner}</span>
+                        </div>
+                    </td>
+                    <td>${s.location}</td>
+                    <td>${s.bookings}</td>
+                    <td>${s.revenue}</td>
+                    <td><span class="status-badge st-${s.status}">${s.status}</span></td>
+                    <td>
+                        <div style="display: flex; gap: 8px;">
+                            ${s.status === 'pending' ? `
+                                <button class="btn btn-sm btn-success" onclick="updateSalonStatus(${s.id}, 'active')">Approve</button>
+                                <button class="btn btn-sm btn-danger" onclick="updateSalonStatus(${s.id}, 'rejected')">Reject</button>
+                            ` : ''}
+                            ${s.status === 'active' ? `<button class="btn btn-sm btn-danger" onclick="updateSalonStatus(${s.id}, 'suspended')">Suspend</button>` : ''}
+                            ${s.status === 'suspended' ? `<button class="btn btn-sm btn-success" onclick="updateSalonStatus(${s.id}, 'active')">Restore</button>` : ''}
+                            <button class="btn btn-sm btn-ghost" onclick="viewSalon(${s.id})">View</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderFeatures() {
+            const container = document.getElementById('feature-list-container');
+            const categories = [...new Set(features.map(f => f.category))];
+            
+            container.innerHTML = categories.map(cat => `
+                <div class="category-block">
+                    <h3 class="category-title">📂 ${cat}</h3>
+                    <div class="card" style="padding: 0;">
+                        ${features.filter(f => f.category === cat).map(f => `
+                            <div class="feature-row">
+                                <div class="feature-info">
+                                    <h4>${f.name}</h4>
+                                    <p>${f.desc}</p>
+                                </div>
+                                <div class="toggle-cell">
+                                    <span>ADMIN</span>
+                                    <div class="toggle ${f.admin ? 'on' : ''}" onclick="toggleFeature(${f.id === undefined ? `'${f.id}'` : `'${f.id}'`}, 'admin')"></div>
+                                </div>
+                                <div class="toggle-cell">
+                                    <span>STAFF</span>
+                                    <div class="toggle ${f.staff ? 'on' : ''} ${!f.admin ? 'disabled' : ''}" 
+                                         onclick="${f.admin ? `toggleFeature('${f.id}', 'staff')` : ''}">
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderLogs() {
+            const tbody = document.getElementById('logs-table-body');
+            tbody.innerHTML = logs.map(l => {
+                let statusClass = 'pending';
+                if (l.action === 'approve' || l.action === 'login') statusClass = 'active';
+                if (l.action === 'reject' || l.action === 'delete') statusClass = 'suspended';
+                if (l.action === 'security') statusClass = 'rejected';
+                
+                return `
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <div class="avatar-xs" style="background: var(--surface3)">${l.user[0]}</div>
+                            <div class="user-meta">
+                                <span class="user-name">${l.user}</span>
+                                <span class="role-badge rb-${l.role}" style="font-size: 8px;">${l.role}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="status-badge st-${statusClass}">${l.action}</span></td>
+                    <td>${l.target}</td>
+                    <td style="color: var(--text-dim); font-family: monospace;">${l.ip}</td>
+                    <td style="color: var(--text-dim)">${l.time}</td>
+                </tr>
+            `}).join('');
+        }
+
+        // --- Interaction Logic ---
+        function filterUsers(val) {
+            const filtered = users.filter(u => 
+                u.name.toLowerCase().includes(val.toLowerCase()) || 
+                u.email.toLowerCase().includes(val.toLowerCase())
+            );
+            renderUsers(filtered);
+        }
+
+        function toggleUserStatus(id) {
+            const user = users.find(u => u.id === id);
+            user.status = user.status === 'active' ? 'inactive' : 'active';
+            renderUsers();
+        }
+
+        function updateUserRole(id, role) {
+            users.find(u => u.id === id).role = role;
+            renderUsers();
+        }
+
+        function updateSalonStatus(id, status) {
+            salons.find(s => s.id === id).status = status;
+            renderSalons();
+        }
+
+        function viewSalon(id) {
+            const s = salons.find(s => s.id === id);
+            document.getElementById('modal-title').innerText = s.name;
+            document.getElementById('modal-content').innerHTML = `
+                <div class="detail-grid">
+                    <div class="detail-item"><label>Owner</label><p>${s.owner}</p></div>
+                    <div class="detail-item"><label>Phone</label><p>${s.phone}</p></div>
+                    <div class="detail-item"><label>Location</label><p>${s.location}</p></div>
+                    <div class="detail-item"><label>Status</label><span class="status-badge st-${s.status}">${s.status}</span></div>
+                    <div class="detail-item"><label>Rating</label><p>⭐ ${s.rating || 'N/A'}</p></div>
+                    <div class="detail-item"><label>Performance</label><p>${s.bookings} Bookings / ${s.revenue}</p></div>
+                </div>
+                <div style="margin-top: 24px;">
+                    <label style="font-size: 11px; color: var(--text-dim); text-transform: uppercase; font-weight: 700;">Services Offered</label>
+                    <div class="tags">
+                        ${s.services.map(ser => `<span class="tag">${ser}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+            
+            let footerHtml = `<button class="btn btn-ghost" onclick="closeModal()">Close</button>`;
+            if (s.status === 'pending') {
+                footerHtml += `
+                    <button class="btn btn-danger" onclick="updateSalonStatus(${s.id}, 'rejected'); closeModal();">Reject</button>
+                    <button class="btn btn-primary" onclick="updateSalonStatus(${s.id}, 'active'); closeModal();">Approve</button>
+                `;
+            } else if (s.status === 'active') {
+                footerHtml += `<button class="btn btn-danger" onclick="updateSalonStatus(${s.id}, 'suspended'); closeModal();">Suspend Business</button>`;
+            } else if (s.status === 'suspended') {
+                footerHtml += `<button class="btn btn-success" onclick="updateSalonStatus(${s.id}, 'active'); closeModal();">Restore Business</button>`;
+            }
+            
+            document.getElementById('modal-actions').innerHTML = footerHtml;
+            document.getElementById('modal-overlay').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.remove('active');
+        }
+
+        function toggleFeature(id, role) {
+            const feature = features.find(f => f.id === id);
+            feature[role] = !feature[role];
+            
+            // Logic: Disabling admin auto-disables staff
+            if (role === 'admin' && !feature.admin) {
+                feature.staff = false;
+            }
+            
+            renderFeatures();
+        }
+
+        // --- Init ---
+        renderDashboard();
+        renderUsers();
+        renderSalons();
+        renderFeatures();
+        renderLogs();
+
+    </script>
+</body>
+</html>
