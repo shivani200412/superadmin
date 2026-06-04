@@ -14,6 +14,7 @@ const SuperAdminAdmins        = lazy(() => import('./pages/superadmin/admins/Sup
 const SuperAdminRoles         = lazy(() => import('./pages/superadmin/roles/SuperAdminRoles'));
 const SuperAdminCategories    = lazy(() => import('./pages/superadmin/categories/SuperAdminCategories'));
 const SuperAdminProducts      = lazy(() => import('./pages/superadmin/products/SuperAdminProducts'));
+const SuperAdminLeads         = lazy(() => import('./pages/superadmin/leads/SuperAdminLeads'));
 const SuperAdminTickets       = lazy(() => import('./pages/superadmin/tickets/SuperAdminTickets'));
 const SuperAdminSettings      = lazy(() => import('./pages/superadmin/settings/SuperAdminSettings'));
 const SuperAdminAudit         = lazy(() => import('./pages/superadmin/audit/SuperAdminAudit'));
@@ -53,6 +54,7 @@ const App: React.FC = () => (
             <Route path="/superadmin/roles"         element={SA(SuperAdminRoles)} />
             <Route path="/superadmin/categories"    element={SA(SuperAdminCategories)} />
             <Route path="/superadmin/products"      element={SA(SuperAdminProducts)} />
+            <Route path="/superadmin/leads"         element={SA(SuperAdminLeads)} />
             <Route path="/superadmin/tickets"       element={SA(SuperAdminTickets)} />
 
             {/* System */}

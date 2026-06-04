@@ -1,9 +1,9 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import {
-  LayoutDashboard, Users, ShieldCheck, Tag, Package,
+  LayoutDashboard, Users, ShieldCheck,
   Settings, ScrollText, Activity, Bell, BarChart2,
-  Database, Key, UserCog, Ticket,
+  Database, Key, UserCog, Ticket, TrendingUp,
 } from 'lucide-react';
 import { useAppSelector } from '../../../hooks/useAppDispatch';
 import styles from './SuperAdminSidebar.module.scss';
@@ -21,8 +21,7 @@ const navGroups = [
       { to: '/superadmin/users',     label: 'Users',             icon: <Users size={18} /> },
       { to: '/superadmin/admins',    label: 'Admins',            icon: <UserCog size={18} /> },
       { to: '/superadmin/roles',     label: 'Roles & Permissions', icon: <ShieldCheck size={18} /> },
-      { to: '/superadmin/categories',label: 'Categories',        icon: <Tag size={18} /> },
-      { to: '/superadmin/products',  label: 'Products',          icon: <Package size={18} /> },
+      { to: '/superadmin/leads',     label: 'Leads',             icon: <TrendingUp size={18} /> },
       { to: '/superadmin/tickets',   label: 'Tickets',           icon: <Ticket size={18} /> },
     ],
   },
